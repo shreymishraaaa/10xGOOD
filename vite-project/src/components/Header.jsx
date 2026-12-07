@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Button, Col, Container, Form, Nav, Navbar, NavDropdown, Row } from 'react-bootstrap'
 import { navItems, socialLinks, SUBSCRIBE_URL } from '../data/siteData'
 
@@ -50,9 +50,44 @@ function HoverDropdown({ item }) {
   )
 }
 
-export default function Header() {
+// Sends the query to /search; keeps showing the current query while on that page.
+function SearchBox() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [params] = useSearchParams()
+  const current = pathname === '/search' ? (params.get('q') ?? '') : ''
+
+  const submit = (e) => {
+    e.preventDefault()
+    const q = new FormData(e.currentTarget).get('q').trim()
+    if (q) navigate(`/search?q=${encodeURIComponent(q)}`)
+  }
+
   return (
-    <header>
+    <Form className="d-flex" role="search" onSubmit={submit} key={current}>
+      <Form.Control name="q" type="search" placeholder="Search" aria-label="Search the site" defaultValue={current} />
+      <button type="submit" aria-label="Search">
+        <i className="fa fa-search" aria-hidden="true" />
+      </button>
+    </Form>
+  )
+}
+
+function useScrolled(threshold = 10) {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > threshold)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [threshold])
+  return scrolled
+}
+
+export default function Header() {
+  const scrolled = useScrolled()
+  return (
+    <>
       <div className="topheader">
         <Container>
           <Row>
@@ -60,18 +95,13 @@ export default function Header() {
               <SocialLinks />
             </Col>
             <Col md={6}>
-              <Form className="d-flex" role="search" onSubmit={(e) => e.preventDefault()}>
-                <Form.Control type="search" placeholder="Search" aria-label="Search" />
-                <button type="submit" aria-label="Search">
-                  <i className="fa fa-search" aria-hidden="true" />
-                </button>
-              </Form>
+              <SearchBox />
             </Col>
           </Row>
         </Container>
       </div>
 
-      <div className="mainheader">
+      <header className={`mainheader${scrolled ? ' scrolled' : ''}`}>
         <Navbar expand="lg" collapseOnSelect>
           <Container>
             <Navbar.Brand as={Link} to="/">
@@ -100,7 +130,7 @@ export default function Header() {
             </Navbar.Collapse>
           </Container>
         </Navbar>
-      </div>
-    </header>
+      </header>
+    </>
   )
 }

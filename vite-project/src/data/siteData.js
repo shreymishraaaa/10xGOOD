@@ -77,11 +77,12 @@ export const themes = [
   },
 ]
 
+// TODO: set each href to the publication's PDF or page; the link is hidden until then.
 export const publications = [
-  { img: '/img/moot-report.jpg', alt: 'Moot Report', href: '#' },
-  { img: '/img/45-days-fln-challenge.jpg', alt: '45 Days to FLN Challenge', href: '#' },
-  { img: '/img/people-movement-literacy.jpg', alt: 'People Movement for Literacy', href: '#' },
-  { img: '/img/india-systemic-change.jpg', alt: 'India Systemic Change', href: '#' },
+  { img: '/img/moot-report.webp', alt: 'Moot Report', href: null },
+  { img: '/img/45-days-fln-challenge.webp', alt: '45 Days to FLN Challenge', href: null },
+  { img: '/img/people-movement-literacy.webp', alt: 'People Movement for Literacy', href: null },
+  { img: '/img/india-systemic-change.webp', alt: 'India Systemic Change', href: null },
 ]
 
 export const contact = {
@@ -89,3 +90,13 @@ export const contact = {
   address: '12 Station Road, Lucknow 226001, UP INDIA',
   email: 'info@10xgood.org',
 }
+
+// Footer legal links. TODO: add the real URLs; a link without an href is hidden.
+export const policyLinks = [
+  { label: 'Privacy Policy', href: null },
+  { label: 'Refund & Cancellation Policy', href: null },
+]
+
+export const ORG_NAME = 'Devi Sansthan'
+export const TAGLINE =
+  'A monthly digital magazine recognising and sharing the work of organisations worldwide that advance the UN Sustainable Development Goals.'

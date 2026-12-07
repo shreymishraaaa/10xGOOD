@@ -35,8 +35,8 @@ export const fastTracking = {
   title: 'Fast-Tracking Mother-tongue Literacy in the Age of AI & Climate Change',
   text: 'Accelerating foundational literacy is vital to empower individuals and communities to address urgent challenges such as AI and climate change.',
   images: [
-    { src: `${IMG}/chief-justice-conf.jpg`, alt: 'Chief Justices conference' },
-    { src: `${IMG}/chat-gpt.jpg`, alt: 'Literacy in the age of AI' },
+    { src: `${IMG}/chief-justice-conf.webp`, alt: 'Chief Justices conference' },
+    { src: `${IMG}/chat-gpt.webp`, alt: 'Literacy in the age of AI' },
     { src: `${IMG}/climate.jpg`, alt: 'Literacy and climate change' },
   ],
   href: page('Fast-Tracking-Mother-tongue-Literacy-in-the-Age-of-ai-climate-change.html'),

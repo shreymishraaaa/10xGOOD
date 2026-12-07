@@ -75,10 +75,10 @@ export default function DTalks() {
         <Container>
           <Row className="gy-4">
             <Col md={6}>
-              <Image src="/img/d-talks/graphics-1.jpg" alt="D-Talks highlights" fluid loading="lazy" />
+              <Image src="/img/d-talks/graphics-1.webp" alt="D-Talks highlights" fluid loading="lazy" />
             </Col>
             <Col md={6}>
-              <Image src="/img/d-talks/graphics-2.jpg" alt="D-Talks highlights" fluid loading="lazy" />
+              <Image src="/img/d-talks/graphics-2.webp" alt="D-Talks highlights" fluid loading="lazy" />
             </Col>
           </Row>
         </Container>

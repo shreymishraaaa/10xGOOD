@@ -54,7 +54,7 @@ export const deviPosts = [1, 2, 3].map((n) => ({
   title: 'The Change Education Needs',
   category: 'My Category',
   date: null,
-  image: '/img/who-we-are.png',
+  image: '/img/who-we-are.webp',
   excerpt: PLACEHOLDER_EXCERPT,
   body: PLACEHOLDER_BODY,
 }))

@@ -18,6 +18,6 @@ export const callToAction = {
 }
 
 export const graphics = [
-  { src: `${IMG}/graphics-1.jpg`, alt: 'GETI Talks highlights' },
-  { src: `${IMG}/graphics-2.jpg`, alt: 'GETI Talks highlights' },
+  { src: `${IMG}/graphics-1.webp`, alt: 'GETI Talks highlights' },
+  { src: `${IMG}/graphics-2.webp`, alt: 'GETI Talks highlights' },
 ]

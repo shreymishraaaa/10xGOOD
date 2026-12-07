@@ -1,60 +1,88 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { Spinner } from 'react-bootstrap'
 import AOS from 'aos'
 import Header from './components/Header'
 import Footer, { LatestMagazineBadge } from './components/Footer'
 import Home from './pages/Home'
-import About from './pages/About'
-import DTalks from './pages/DTalks'
-import LiteracyEducation from './pages/LiteracyEducation'
-import SkillDevelopment from './pages/SkillDevelopment'
-import TrainingEmpowerment from './pages/TrainingEmpowerment'
-import ClimateEnvironment from './pages/ClimateEnvironment'
-import GetiTalks from './pages/GetiTalks'
-import Editions from './pages/Editions'
-import Magazine from './pages/Magazine'
-import DeviPosts from './pages/DeviPosts'
-import DeviPost from './pages/DeviPost'
 
-function Loader() {
-  const [loading, setLoading] = useState(document.readyState !== 'complete')
+// Home ships in the main bundle; every other page loads on first visit.
+const About = lazy(() => import('./pages/About'))
+const DTalks = lazy(() => import('./pages/DTalks'))
+const LiteracyEducation = lazy(() => import('./pages/LiteracyEducation'))
+const SkillDevelopment = lazy(() => import('./pages/SkillDevelopment'))
+const TrainingEmpowerment = lazy(() => import('./pages/TrainingEmpowerment'))
+const ClimateEnvironment = lazy(() => import('./pages/ClimateEnvironment'))
+const GetiTalks = lazy(() => import('./pages/GetiTalks'))
+const Editions = lazy(() => import('./pages/Editions'))
+const Magazine = lazy(() => import('./pages/Magazine'))
+const DeviPosts = lazy(() => import('./pages/DeviPosts'))
+const DeviPost = lazy(() => import('./pages/DeviPost'))
+const Search = lazy(() => import('./pages/Search'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
-  useEffect(() => {
-    if (!loading) return
-    const done = () => setLoading(false)
-    window.addEventListener('load', done)
-    return () => window.removeEventListener('load', done)
-  }, [loading])
-
-  if (!loading) return null
+function PageLoading() {
   return (
-    <div id="loader">
-      <img src="/img/loader.gif" alt="Loading" />
+    <div className="page-loading" role="status">
+      <Spinner animation="border" variant="success" />
+      <span className="visually-hidden">Loading…</span>
     </div>
   )
 }
 
-// Shared chrome for every page; scrolls to top and re-scans animations on navigation.
+// Rendered inside Suspense, so it runs once the new page is actually on screen.
+function RouteEffects() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    AOS.refreshHard()
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [pathname])
+  return null
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 600)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return (
+    <button
+      type="button"
+      className={`back-to-top${visible ? ' show' : ''}`}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
+    >
+      <i className="fa fa-angle-up" aria-hidden="true" />
+    </button>
+  )
+}
+
 function Layout() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    AOS.init({ once: true })
+    AOS.init({ once: true, duration: 800, offset: 60 })
   }, [])
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    AOS.refreshHard()
-  }, [pathname])
 
   return (
     <>
-      <Loader />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main>
-        <Outlet />
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<PageLoading />}>
+          <Outlet />
+          <RouteEffects />
+        </Suspense>
       </main>
       <Footer />
+      <BackToTop />
       {!pathname.startsWith('/magazine/') && <LatestMagazineBadge />}
     </>
   )
@@ -77,7 +105,8 @@ export default function App() {
           <Route path="magazine/:slug" element={<Magazine />} />
           <Route path="devi" element={<DeviPosts />} />
           <Route path="devi/:slug" element={<DeviPost />} />
-          <Route path="*" element={<Home />} />
+          <Route path="search" element={<Search />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

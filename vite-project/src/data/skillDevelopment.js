@@ -33,7 +33,7 @@ export const articles = [
     title: 'Madhya Pradesh Tribal Affairs partners with Magic Bus for ‘Saksham’ life skills in schools',
     text: 'Over one million adolescents in Madhya Pradesh government schools to receive Life Skills Education',
     href: page('mp-tribal-affairs.html'),
-    image: `${IMG}/mp-tribal-affairs-magic-bus.jpg`,
+    image: `${IMG}/mp-tribal-affairs-magic-bus.webp`,
     alt: 'Department of Tribal Affairs, Govt of Madhya Pradesh, signs MoU with Magic Bus India Foundation',
   },
 ]

@@ -40,7 +40,7 @@ export default function DeviPost() {
 
   return (
     <>
-      <PageBanner title={post.title} image="/img/bg/devi.jpg" />
+      <PageBanner title={post.title} image="/img/bg/devi.webp" />
       <section className="single-blog-page">
         <Container>
           <Row className="gy-5">

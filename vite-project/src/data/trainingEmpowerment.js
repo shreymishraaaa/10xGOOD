@@ -45,14 +45,14 @@ export const pairedStories = [
     title: "Equipping Jammu's Students with Life Skills",
     text: 'Bharti Foundation in collaboration with Directorate of School Education, Jammu extends its Life Skills Development Project to Government Middle Schools in the state',
     href: page('Equipping-Jammu-Students.html'),
-    image: `${IMG}/equipping-jammu.jpg`,
+    image: `${IMG}/equipping-jammu.webp`,
     alt: "Equipping Jammu's Students with Life Skills",
   },
   {
     title: 'Inspiring Change, One Initiative at a Time',
     text: "Avaada Foundation's diverse initiatives in education, health, and sustainability are empowering lives across India.",
     href: page('inspiring-change.html'),
-    image: `${IMG}/inspiring-change.jpg`,
+    image: `${IMG}/inspiring-change.webp`,
     alt: 'Avaada Foundation initiatives',
   },
 ]

@@ -91,14 +91,14 @@ export const moreArticles = [
     title: 'Realising the Vision of a Nutrition Secure State',
     text: "Solidaridad's Good Farming - Good Food (GFGF) initiative in Madhya Pradesh is putting food and nutritional security at the heart of farming",
     href: page('secure-nutrition.html'),
-    image: `${IMG}/nutrition-secure-state.jpg`,
+    image: `${IMG}/nutrition-secure-state.webp`,
     alt: 'Good Farming - Good Food initiative',
   },
   {
     title: 'Shining a Light on Rural Development',
     text: 'Signify launches Ratri Chaupal CSR program to create safer spaces for rural women',
     href: page('light-on-rural-development.html'),
-    image: `${IMG}/shining-light.jpg`,
+    image: `${IMG}/shining-light.webp`,
     alt: 'Signify Ratri Chaupal programme',
   },
 ]

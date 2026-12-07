@@ -33,7 +33,7 @@ export default function About() {
             </Col>
             <Col md={6} data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
               <div className="featured-image">
-                <Image src="/img/about-devi-sansthan.jpg" alt="About Devi Sansthan" fluid rounded />
+                <Image src="/img/about-devi-sansthan.webp" alt="About Devi Sansthan" fluid rounded />
               </div>
             </Col>
           </Row>

@@ -18,16 +18,16 @@ export function Hero() {
               <Image src="/img/logo.png" alt="10X Good" fluid />
               <h1>Because Good Deserves to Grow</h1>
               <p>A monthly digital publication</p>
-              <Button href="#" className="primary-btn">
-                Read More
-              </Button>
+              <Link to="/editions" className="btn primary-btn">
+                Read the magazine
+              </Link>
             </div>
           </Col>
           <Col md={5}>
             <div className="latest-magazine-cover">
               <span>latest</span>
               <Link to={LATEST_MAGAZINE_URL}>
-                <Image src="/img/oct2024.jpg" alt="10X Good October 2024 issue cover" fluid />
+                <Image src="/img/oct2024.webp" alt="10X Good October 2024 issue cover" fluid />
                 <span className="read-btn">read</span>
               </Link>
             </div>
@@ -64,7 +64,7 @@ export function LastingImpact() {
       <Container>
         <Row className="align-items-center">
           <Col md={6} {...fadeUp()}>
-            <Image src="/img/sunita-gandhi.png" alt="Dr. Sunita Gandhi" fluid />
+            <Image src="/img/sunita-gandhi.webp" alt="Dr. Sunita Gandhi" fluid />
           </Col>
           <Col md={6}>
             <div className="content">
@@ -133,7 +133,7 @@ export function EducationEmergency() {
             </div>
           </Col>
           <Col md={7} {...fadeUp(200)}>
-            <Image src="/img/kids.png" alt="Kids Invitation" fluid />
+            <Image src="/img/kids.webp" alt="Kids Invitation" fluid />
           </Col>
         </Row>
       </Container>
@@ -148,7 +148,7 @@ export function AboutDevi() {
         <h2 className="secondary-heading">ABOUT DEVI SANSTHAN</h2>
         <Row>
           <Col md={6} {...fadeUp(200)}>
-            <Image src="/img/who-we-are.png" alt="Who we are" fluid />
+            <Image src="/img/who-we-are.webp" alt="Who we are" fluid />
           </Col>
           <Col md={6}>
             <div className="content">
@@ -184,9 +184,13 @@ export function OtherPublications() {
                 <div className="ini-img">
                   <Image src={img} alt={alt} fluid loading="lazy" />
                 </div>
-                <div className="ini-link">
-                  <a href={href}>click here</a>
-                </div>
+                {href && (
+                  <div className="ini-link">
+                    <a href={href} target="_blank" rel="noreferrer">
+                      read it here
+                    </a>
+                  </div>
+                )}
               </div>
             </Col>
           ))}
