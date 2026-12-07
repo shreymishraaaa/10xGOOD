@@ -107,7 +107,13 @@ export default function Header() {
             <Navbar.Brand as={Link} to="/">
               <img src="/img/logo.png" alt="10X Good" className="img-fluid" />
             </Navbar.Brand>
-            <Navbar.Toggle aria-controls="main-nav" />
+            <Navbar.Toggle aria-controls="main-nav" aria-label="Toggle menu">
+              <span className="burger" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </Navbar.Toggle>
             <Navbar.Collapse id="main-nav">
               <Nav className="ms-auto">
                 {navItems.map((item) =>

@@ -86,10 +86,10 @@ export default function Footer() {
               ))}
             </ul>
           </Col>
-          <Col lg={3} md={4} sm={6}>
+          <Col lg={3} md={4} xs={6}>
             <LinkColumn title="Focus Areas" links={focusAreas} />
           </Col>
-          <Col lg={2} md={4} sm={6}>
+          <Col lg={2} md={4} xs={6}>
             <LinkColumn title="Explore" links={explore} />
           </Col>
           <Col lg={3} md={4}>

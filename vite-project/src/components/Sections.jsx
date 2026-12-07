@@ -177,9 +177,9 @@ export function OtherPublications() {
     <section className="other-initiatives">
       <Container>
         <h2 className="secondary-heading">OTHER PUBLICATIONS</h2>
-        <Row className="gy-5">
+        <Row className="g-4 gy-md-5">
           {publications.map(({ img, alt, href }, i) => (
-            <Col md={3} key={alt} {...fadeUp(200 * (i + 1))}>
+            <Col xs={6} md={3} key={alt} {...fadeUp(200 * (i + 1))}>
               <div className="other-cards">
                 <div className="ini-img">
                   <Image src={img} alt={alt} fluid loading="lazy" />
