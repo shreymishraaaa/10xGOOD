@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Spinner } from 'react-bootstrap'
 import AOS from 'aos'
@@ -41,6 +41,31 @@ function RouteEffects() {
   return null
 }
 
+// Thin bar along the top edge showing how far down the page you are.
+function ScrollProgress() {
+  const bar = useRef(null)
+  useEffect(() => {
+    let frame
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      bar.current?.style.setProperty('--progress', max > 0 ? String(window.scrollY / max) : '0')
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+  return <div className="scroll-progress" ref={bar} aria-hidden="true" />
+}
+
 function BackToTop() {
   const [visible, setVisible] = useState(false)
   useEffect(() => {
@@ -71,6 +96,7 @@ function Layout() {
 
   return (
     <>
+      <ScrollProgress />
       <a href="#main" className="skip-link">
         Skip to content
       </a>

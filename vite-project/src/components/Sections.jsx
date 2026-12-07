@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from 'react'
 import { Button, Col, Container, Image, Row } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
-import { contact, LATEST_MAGAZINE_URL, LIVE_SITE, pathways, publications, themes } from '../data/siteData'
+import { contact, LATEST_MAGAZINE_URL, LIVE_SITE, pathways, publications, readership, themes } from '../data/siteData'
 
 const fadeUp = (delay) => ({
   'data-aos': 'fade-up',
@@ -38,21 +39,78 @@ export function Hero() {
   )
 }
 
+// Counts from 0 to `value` the first time it scrolls into view.
+function CountUp({ value, suffix = '', label }) {
+  const ref = useRef(null)
+  const [reduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [shown, setShown] = useState(reduceMotion ? value : 0)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduceMotion) return
+    let frame
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        const start = performance.now()
+        const tick = (now) => {
+          const t = Math.min((now - start) / 1600, 1)
+          setShown(Math.round(value * (1 - Math.pow(1 - t, 3))))
+          if (t < 1) frame = requestAnimationFrame(tick)
+        }
+        frame = requestAnimationFrame(tick)
+      },
+      { threshold: 0.4 },
+    )
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [value, reduceMotion])
+
+  return (
+    <div className="stat" ref={ref}>
+      <span className="stat-value">
+        {shown.toLocaleString('en-IN')}
+        {suffix}
+      </span>
+      <span className="stat-label">{label}</span>
+    </div>
+  )
+}
+
 export function Pathways() {
   return (
     <section className="pathways-section">
       <Container>
         <h2 className="secondary-heading">pathways</h2>
         <Row>
-          {pathways.map(({ text, delay }) => (
-            <Col md={4} key={text} {...fadeUp(delay)}>
+          {pathways.map(({ text, icon, delay }, i) => (
+            <Col md={6} lg={4} key={text} {...fadeUp(delay)}>
               <div className="pathcard">
+                <span className="pathcard-icon" aria-hidden="true">
+                  <i className={`fa ${icon}`} />
+                </span>
                 <p>{text}</p>
+                <span className="pathcard-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
               </div>
             </Col>
           ))}
         </Row>
-        <p className="inaugralPara">Readership 70,000+ in 53 Countries and 26 States of India</p>
+        <div className="stats-band" {...fadeUp()}>
+          <p className="stats-title">Our readership</p>
+          <Row className="g-0">
+            {readership.map((stat) => (
+              <Col xs={12} sm={4} key={stat.label}>
+                <CountUp {...stat} />
+              </Col>
+            ))}
+          </Row>
+        </div>
       </Container>
     </section>
   )

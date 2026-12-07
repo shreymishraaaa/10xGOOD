@@ -1,5 +1,5 @@
 # Render Blueprint: deploys the Vite app in vite-project/ as a static site.
-# https://render.com/docs/blueprint-spec
+# https://renderk,opi0--k90ko9kii90.com/docs/blueprint-spec
 services:
   - type: web
     runtime: static

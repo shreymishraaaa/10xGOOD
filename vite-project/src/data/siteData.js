@@ -40,12 +40,19 @@ export const navItems = [
 export const SUBSCRIBE_URL = `${LIVE_SITE}/subscribe-now.aspx`
 
 export const pathways = [
-  { text: 'Join the conversations on SDGs', delay: 1000 },
-  { text: 'Highlight your accomplishments', delay: 400 },
-  { text: 'Demonstrate your impact', delay: 600 },
-  { text: 'Position yourself as a leader', delay: 800 },
-  { text: 'Amplify your reach', delay: 200 },
-  { text: 'Expand your network', delay: 1200 },
+  { text: 'Join the conversations on SDGs', icon: 'fa-comments', delay: 0 },
+  { text: 'Highlight your accomplishments', icon: 'fa-trophy', delay: 100 },
+  { text: 'Demonstrate your impact', icon: 'fa-line-chart', delay: 200 },
+  { text: 'Position yourself as a leader', icon: 'fa-flag', delay: 300 },
+  { text: 'Amplify your reach', icon: 'fa-bullhorn', delay: 400 },
+  { text: 'Expand your network', icon: 'fa-users', delay: 500 },
+]
+
+// Readership figures shown as animated counters under Pathways.
+export const readership = [
+  { value: 70000, suffix: '+', label: 'Readers' },
+  { value: 53, label: 'Countries' },
+  { value: 26, label: 'States of India' },
 ]
 
 export const themes = [
