@@ -39,25 +39,32 @@ export const navItems = [
 
 export const SUBSCRIBE_URL = `${LIVE_SITE}/subscribe-now.aspx`
 
+// Six ways 10X Good helps readers and contributors. `color` is an SDG colour
+// used as each card's accent.
 export const pathways = [
-  { text: 'Join the conversations on SDGs', icon: 'fa-comments', delay: 0 },
-  { text: 'Highlight your accomplishments', icon: 'fa-trophy', delay: 100 },
-  { text: 'Demonstrate your impact', icon: 'fa-line-chart', delay: 200 },
-  { text: 'Position yourself as a leader', icon: 'fa-flag', delay: 300 },
-  { text: 'Amplify your reach', icon: 'fa-bullhorn', delay: 400 },
-  { text: 'Expand your network', icon: 'fa-users', delay: 500 },
+  { title: 'Join the conversations on SDGs', text: 'Engage with educators, policymakers and changemakers shaping the 2030 agenda.', icon: 'fa-comments', color: '#e5243b' },
+  { title: 'Highlight your accomplishments', text: 'Showcase the work your school, organisation or community is proudest of.', icon: 'fa-trophy', color: '#fd9d24' },
+  { title: 'Demonstrate your impact', text: 'Turn outcomes into evidence-backed stories that readers trust and remember.', icon: 'fa-line-chart', color: '#4c9f38' },
+  { title: 'Position yourself as a leader', text: 'Share ideas and perspectives that set the direction for others to follow.', icon: 'fa-flag', color: '#26bde2' },
+  { title: 'Amplify your reach', text: 'Put your story in front of 70,000+ readers across 53 countries.', icon: 'fa-bullhorn', color: '#dd1367' },
+  { title: 'Expand your network', text: 'Connect with peers and partners working towards the same goals.', icon: 'fa-users', color: '#00689d' },
 ]
 
 // Readership figures shown as animated counters under Pathways.
 export const readership = [
-  { value: 70000, suffix: '+', label: 'Readers' },
-  { value: 53, label: 'Countries' },
-  { value: 26, label: 'States of India' },
+  { value: 70000, suffix: '+', label: 'Readers', icon: 'fa-users', color: '#fcc30b' },
+  { value: 53, label: 'Countries', icon: 'fa-globe', color: '#26bde2' },
+  { value: 26, label: 'States of India', icon: 'fa-map-marker', color: '#56c02b' },
 ]
 
+// Focus areas on the home page. `color` is an SDG colour for the card accent.
 export const themes = [
   {
     title: 'Literacy & Education',
+    to: '/literacy-and-education',
+    image: '/img/bg/literacy-education.jpg',
+    icon: 'fa-book',
+    color: '#c5192d',
     items: [
       'Foundational Literacy & Numeracy',
       'Quality of Education',
@@ -67,14 +74,26 @@ export const themes = [
   },
   {
     title: 'Skill Development & Employability',
+    to: '/skill-development-and-employability',
+    image: '/img/bg/skill-development.jpg',
+    icon: 'fa-briefcase',
+    color: '#fd6925',
     items: ['Advancing Women', 'Financial & Computer Literacies', 'Ed Tech solutions', 'Vocational training'],
   },
   {
     title: 'Training & Empowerment',
+    to: '/training-empowerment',
+    image: '/img/bg/training-empowerment.jpg',
+    icon: 'fa-graduation-cap',
+    color: '#0a97d9',
     items: ['School principals & teachers', 'Trainers', 'Government staff', 'Policymakers'],
   },
   {
     title: 'Climate & Environment',
+    to: '/climate-environment',
+    image: '/img/bg/climate-environment.jpg',
+    icon: 'fa-leaf',
+    color: '#3f7e44',
     items: [
       'Literacy for Climate Change',
       'Digitization',

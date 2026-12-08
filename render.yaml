@@ -23,3 +23,16 @@ services:
       - path: /img/*
         name: Cache-Control
         value: public, max-age=604800
+
+
+
+
+
+
+
+
+
+
+
+
+

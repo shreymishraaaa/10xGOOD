@@ -200,20 +200,6 @@ header .dropdown-menu .dropdown-item.active { background: #e3fbef; color: var(--
 /* ---------- Pathways ---------- */
 .pathways-section { margin-bottom: 5rem; }
 .pathways-section .secondary-heading { text-align: center; }
-.pathcard {
-  border: 1px solid var(--green); padding: 15px; margin-bottom: 30px; border-radius: 20px;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  box-shadow: rgba(14, 30, 37, 0.12) 3px 2px 2px 0, rgba(14, 30, 37, 0.22) -2px -2px 2px 0;
-}
-.pathcard p { margin-bottom: 0; }
-@media (min-width: 768px) {
-  .pathcard { height: 242px; padding: 30px; }
-  .pathcard p { font-size: 28px; font-weight: 600; }
-}
-@media (min-width: 768px) and (max-width: 992px) { .pathcard p { font-size: 20px; } }
-@media (min-width: 992px) { .pathcard { height: 182px; } }
-@media (min-width: 1400px) { .pathcard { height: 107px; } }
-@media (max-width: 576px) { .pathcard { border-radius: 10px; margin-bottom: 1.5rem; } }
 .inaugralPara { font-size: clamp(1.15rem, 4.5vw, 2rem); font-weight: 700; text-align: center; }
 @media (max-width: 768px) { .pathways-section { margin-bottom: 2rem; } .inaugralPara { margin-bottom: 0; } }
 
@@ -232,16 +218,7 @@ header .dropdown-menu .dropdown-item.active { background: #e3fbef; color: var(--
 /* ---------- Current themes ---------- */
 .current-theme { margin-bottom: 5rem; }
 .current-theme .secondary-heading { text-align: center; }
-.current-cards { background: var(--green); padding: 20px; border-radius: 20px; margin-bottom: 30px; }
-.current-cards h6 { font-size: 26px; color: #fff; text-align: center; padding: 20px; text-transform: uppercase; }
-.current-cards .themeslist { background: #fff; padding: 20px; border-radius: 20px; }
-.current-cards .themeslist ul { padding-left: 20px; margin: 0; }
-.current-cards .themeslist li { margin-bottom: 7px; }
-@media (max-width: 768px) {
-  .current-theme { margin-bottom: 2rem; }
-  .current-cards { margin-bottom: 2rem; }
-  .current-cards h6 { font-size: 20px; padding: 10px; }
-}
+@media (max-width: 768px) { .current-theme { margin-bottom: 2rem; } }
 
 /* ---------- About DEVI ---------- */
 .who-we-are { margin-bottom: 5rem; }

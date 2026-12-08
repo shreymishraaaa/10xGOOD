@@ -22,8 +22,8 @@ export function IntroQuote({ children }) {
 export function ExploreButton({ href, children = 'Explore More', ...rest }) {
   return (
     <div className="button-wrap">
-      <Button href={href} className="primary-btn" {...rest}>
-        {children}
+      <Button href={href} className="primary-btn btn-arrow" {...rest}>
+        {children} <i className="fa fa-arrow-right" aria-hidden="true" />
       </Button>
     </div>
   )
