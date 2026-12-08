@@ -582,6 +582,8 @@ header.mainheader.scrolled {
 .banner-crumbs li + li::before { content: '\f105'; font-family: FontAwesome; margin: 0 10px; opacity: 0.6; }
 .banner-crumbs a, .banner-crumbs span { font-size: inherit; color: inherit; }
 .banner-crumbs a:hover { color: #fff; text-decoration: underline !important; }
+/* Taller tap area for breadcrumb links on touch screens without changing the look. */
+.banner-crumbs a { display: inline-flex; align-items: center; min-height: 36px; margin: -6px 0; }
 .banner-crumbs [aria-current] span {
   color: #fff; font-weight: 600; max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
