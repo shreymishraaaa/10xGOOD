@@ -850,3 +850,8 @@ header .navbar-toggler:not(.collapsed) .burger span:nth-child(3) { transform: tr
 @supports (bottom: env(safe-area-inset-bottom)) {
   @media (max-width: 576px) { .back-to-top { bottom: calc(64px + env(safe-area-inset-bottom)); } }
 }
+
+/* Touch tablets: footer links get the same comfortable tap height as on phones. */
+@media (max-width: 991.9px), (pointer: coarse) {
+  .footer-links a, .footer-contact a { display: inline-block; padding: 4px 0; }
+}
