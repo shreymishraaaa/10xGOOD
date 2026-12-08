@@ -30,6 +30,19 @@ function PageLoading() {
   )
 }
 
+// Touch screens have no hover, so while scrolling, the cards crossing the middle of the
+// screen get .is-active, which theme.css styles exactly like :hover.
+const SPOTLIGHT = '.pathcard, .stat, .theme-card, .other-cards, .contact-row, .blog-card, .edition-card, .focus-tile'
+function highlightCardsOnScroll() {
+  if (!window.matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return undefined
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-active', e.isIntersecting)),
+    { rootMargin: '-38% 0px -38% 0px' },
+  )
+  document.querySelectorAll(SPOTLIGHT).forEach((el) => observer.observe(el))
+  return () => observer.disconnect()
+}
+
 // Rendered inside Suspense, so it runs once the new page is actually on screen.
 function RouteEffects() {
   const { pathname } = useLocation()
@@ -37,6 +50,7 @@ function RouteEffects() {
     window.scrollTo(0, 0)
     AOS.refreshHard()
     document.getElementById('main')?.focus({ preventScroll: true })
+    return highlightCardsOnScroll()
   }, [pathname])
   return null
 }
